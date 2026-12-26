@@ -12,7 +12,6 @@ html:has(.proj-modal[open]) { overflow: hidden; }
   background: transparent;
   color: white;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
 }
 .proj-modal::backdrop { background: #000b; }
 .proj-page:has(.proj-modal[open]) > :is(.project-grid, .filter-tabs) { visibility: hidden; }

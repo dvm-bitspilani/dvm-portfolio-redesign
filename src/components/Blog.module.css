@@ -168,7 +168,7 @@
 
 @media (max-width: 768px) {
   .container {
-    overflow-y: auto;
+    overflow: clip;
     height: auto;
     min-height: 100svh;
   }

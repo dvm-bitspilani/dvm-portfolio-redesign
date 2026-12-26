@@ -402,25 +402,6 @@
     overflow-y: auto;
     /* don't chain the scroll to the page behind once this hits its end */
     overscroll-behavior: contain;
-    /* reserve the scrollbar's width up front so text doesn't reflow at the
-       moment the description grows long enough to need one */
-    scrollbar-gutter: stable;
-    padding-right: 4px;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(207, 232, 255, 0.35) transparent;
-}
-
-.artwork-modal-body::-webkit-scrollbar {
-    width: 6px;
-}
-
-.artwork-modal-body::-webkit-scrollbar-thumb {
-    background: rgba(207, 232, 255, 0.30);
-    border-radius: 3px;
-}
-
-.artwork-modal-body::-webkit-scrollbar-track {
-    background: transparent;
 }
 
 .artwork-modal-close {
