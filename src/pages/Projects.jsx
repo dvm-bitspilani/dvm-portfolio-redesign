@@ -1,66 +1,62 @@
-import { useState } from "react";
-import Navbar from "../components/Navbar";
+import { useLayoutEffect, useRef, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { ChevronLeft } from "lucide-react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Ham from "../components/Ham";
 import projects from "../components/Project/projectsData";
 import Tabs from "../components/Project/Tabs";
-import Ham from "../components/Ham";
 import ProjectGrid from "../components/Project/ProjectGrid";
+import ProjectPage from "../components/Project/ProjectPage";
+import logo from "../assests/img/DVM-Logo.svg";
+import ham from "../assests/hamBtn.png";
 import "../components/Project/Projects.css";
-import ProjectHeading from "../assests/Projects/projects.png"
-import ProjectHeadingOutline from "../assests/Projects/projects-outline.png"
-import bg3 from "../assests/bg_3.png";
 
-
-const CATEGORY_ORDER = [
-  "Design",
-  "Frontend",
-  "Backend",
-  "Video",
-  "AppDev",
-];
-
-const presentCategories = new Set(
-  projects.flatMap((project) => project.categories)
-);
-
-
-const categories = [
-  ...CATEGORY_ORDER.filter((category) =>
-    presentCategories.has(category)
-  ),
-  ...[...presentCategories].filter(
-    (category) => !CATEGORY_ORDER.includes(category)
-  ),
-];
+gsap.registerPlugin(ScrollTrigger);
+const categories = ["Design", "Frontend", "Backend", "Video", "AppDev"];
 
 export default function Projects() {
-    const [isHamOpen, setIsHamOpen] = useState(false);
-  const [activeCategory, setActiveCategory] = useState(
-    categories[0] || ""
-  );
+  const { name } = useParams();
+  const [menu, setMenu] = useState(false);
+  const [active, setActive] = useState(categories[0]);
+  const page = useRef(null);
+  const texture = useRef(null);
+  const filtered = projects.filter(p => p.categories.includes(active));
 
-  const filteredProjects = projects.filter((project) =>
-    project.categories.includes(activeCategory)
-  );
+  useLayoutEffect(() => {
+    const motion = gsap.matchMedia();
+    motion.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.to(texture.current, {
+        "--spot-x": "10%",
+        "--spot-y": "85%",
+        ease: "none",
+        scrollTrigger: {
+          trigger: page.current,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+    });
+    return () => motion.revert();
+  }, [active]);
 
   return (
-    <>
-    <div
-     
-    ></div>
-      <Navbar onHamClick={() => setIsHamOpen(true)} />
-        
-      <div className="proj-page">
-       <div className="proj-heading">PROJECTS</div>
-
-        <Tabs
-          categories={categories}
-          active={activeCategory}
-          onChange={setActiveCategory}
-        />
-
-        <ProjectGrid projects={filteredProjects} />
-        {isHamOpen && <Ham onClose={() => setIsHamOpen(false)} />}
-      </div>
-    </>
+    <main ref={page} className="proj-page">
+      <div className="proj-texture" ref={texture} aria-hidden="true" />
+      <header className="proj-header">
+        <Link to="/"><ChevronLeft /> Back to Portfolio</Link>
+        <img className="proj-logo" src={logo} alt="DVM" />
+        <button aria-label="Open menu" onClick={() => setMenu(true)}>
+          <img src={ham} alt="" />
+        </button>
+      </header>
+      <h1 className="proj-heading">PROJECTS</h1>
+      <Tabs categories={categories} active={active} onChange={setActive} />
+      <ProjectGrid projects={filtered} />
+      {name && <ProjectPage id={name} projects={filtered.some(p => p.id === name) ? filtered : projects} />}
+      {menu && <Ham onClose={() => setMenu(false)} />}
+    </main>
   );
 }

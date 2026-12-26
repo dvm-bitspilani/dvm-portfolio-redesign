@@ -60,13 +60,17 @@ const projects = rawProjects
         }
       });
 
+    const isVideo = categories.includes("Video");
+    const youtubeId = isVideo
+      ? cleanValue(f.heroSectionImageLink) || f.website_link?.match(/^https?:\/\/([\w-]{11})\.com$/)?.[1]
+      : null;
     return {
       id: String(item.pk),
       name: f.name,
       categories,
       type: categories.includes("Video") ? "video" : "website",
       date: cleanValue(f.date),
-      websiteLink:
+      websiteLink: isVideo ? (youtubeId ? `https://www.youtube.com/watch?v=${youtubeId}` : null) :
         f.website_link === "http://null.com"
           ? null
           : cleanValue(f.website_link),
@@ -77,9 +81,7 @@ const projects = rawProjects
         ? f.long_images_link.split(",").map((img) => getAsset(img)).filter(Boolean)
         : [],
       mockup: getAsset(f.mockups_link),
-      youtubeId: categories.includes("Video")
-        ? cleanValue(f.heroSectionImageLink)
-        : null,
+      youtubeId,
     };
   })
   .sort((a, b) => getDate(b.date) - getDate(a.date));

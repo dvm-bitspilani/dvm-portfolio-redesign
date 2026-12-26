@@ -1,37 +1,84 @@
-
 .proj-page {
+  isolation: isolate;
   position: relative;
   min-height: 100vh;
-
+  padding-bottom: 5vw;
   color: white;
-  padding-bottom: 3rem;
+  font-family: Rajdhani, "Arial Narrow", sans-serif;
+  background: black;
+}
+.proj-page *, .proj-page *::before { box-sizing: border-box; }
+.project-card__meta, .project-card__meta > *, .proj-info *, .proj-header a {
+  overflow: visible;
 }
 
-.proj-page *,
-.proj-page *::before,
-.proj-page *::after {
-  box-sizing: border-box;
+.proj-texture, .proj-page::before {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
 }
-
-.proj-page__title {
-
-  font-weight: 800;
-  font-size: clamp(40px, 9vw, 92px);
-  letter-spacing: 0.06em;
+.proj-page::before {
+  content: "";
+  background: repeating-linear-gradient(90deg, #ffffff15 0 1px, transparent 1px 30px);
+}
+.proj-texture {
+  --spot-x: 84%;
+  --spot-y: 20%;
+  background: url("../../assests/bg_3.png") center / cover;
+  mask-image: radial-gradient(circle max(48vw, 48vh) at var(--spot-x) var(--spot-y), black, transparent);
+}
+.proj-header {
+  position: relative;
+  height: clamp(76px, 8.5vw, 145px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6% 0 2%;
+}
+.proj-header a {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  color: inherit;
+  text-decoration: none;
+  font: 500 clamp(12px, 1.42vw, 22px) Orbitron, sans-serif;
+}
+.proj-header a:hover { color: #91efff; }
+.proj-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: clamp(40px, 5vw, 84px);
+}
+.proj-header button {
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+}
+.proj-header button img { display: block; height: clamp(26px, 3.2vw, 52px); }
+.proj-heading {
+  position: relative;
+  isolation: isolate;
+  margin: 3.35vw 0 2.35vw;
+  padding-top: 3vw;
+  overflow: hidden;
   text-align: center;
-  margin: 48px 0 28px;
-
-
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  text-shadow: 0 0 44px rgba(91, 124, 250, 0.35);
+  font: 400 8.9vw/1.16 StretchPro, sans-serif;
 }
-.proj-heading{
- text-align: center;
- margin:3rem;
- position: relative;
- z-index: 5;
- font-size: 5rem;
- margin-top: 4rem;
+.proj-heading::before {
+  content: "PROJECTS";
+  position: absolute;
+  top: -1vw;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12.1vw;
+  color: transparent;
+  -webkit-text-stroke: 1px #ffffff40;
+  z-index: -1;
+}
+@media (max-width: 580px) {
+  .proj-header a { font-size: 10px; gap: 0; }
+  .proj-heading { margin: 7vw 0; font-size: 9vw; }
 }

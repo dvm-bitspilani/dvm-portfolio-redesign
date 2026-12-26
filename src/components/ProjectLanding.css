@@ -5,171 +5,158 @@
 }
 
 /* ----- Heading ----- */
-
 .project-landing-heading {
   position: relative;
   z-index: 10;
-  margin: 3rem 0;
-  height: clamp(3.4rem, 13vw, 10.5rem);
+  margin: 3rem auto;
+  height: 14vw;
   overflow: hidden;
 }
 
 .project-heading-fill,
 .project-heading-outline {
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: 96vw;
-  font-family: "Stretch Pro", sans-serif;
+  inset-inline: 0;
+  text-align: center;
   white-space: nowrap;
-  line-height: 1;
-  overflow: hidden;
-  -ms-overflow-style: none;
-}
-
-.project-heading-fill::-webkit-scrollbar,
-.project-heading-outline::-webkit-scrollbar {
-  display: none;
+  font: 400 8.85vw/1 StretchPro, "Stretch Pro", sans-serif;
+  overflow: visible;
 }
 
 .project-heading-fill {
-  z-index: 2;
-  top: 14%;
-  margin-left: -3%;
-  color: #ffffff;
-  font-size: clamp(2rem, 10vw, 8rem);
+  top: 4vw;
+  z-index: 1;
+  color: white;
 }
 
 .project-heading-outline {
-  z-index: 1;
   top: 0;
-  margin-left: -8%;
-  font-size: clamp(2.4rem, 12vw, 9.6rem);
+  font-size: 12vw;
   color: transparent;
-  -webkit-text-stroke: 1px #ffffff3b;
+  -webkit-text-stroke: 1px #ffffff38;
 }
-
-/* ----- Carousel ----- */
 
 .project-carousel {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 20px;
-  margin: 3rem 0;
   z-index: 10;
+  width: min(93%, 1560px);
+  margin: clamp(32px, 6vw, 105px) auto 0;
+  container-type: inline-size;
 }
 
+.project-carousel-card {
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 39fr);
+  gap: 2.5%;
+  align-items: center;
+}
 
- .project-carousel-card {
-  display: flex;
-  align-items: stretch;
-  width: 100%;
-  max-width: 1100px;
-  gap: 24px;
-  position: relative;
-  z-index: 10;
-  isolation: isolate; /* add this line */
+.project-carousel-card,
+.project-carousel-content,
+.project-carousel-name,
+.project-carousel-paragraph,
+.project-carousel-paragraph * {
+  overflow: visible;
+  min-width: 0;
 }
 
 .project-carousel-image {
   position: relative;
-  flex: 0 0 auto;
-  width: 45%;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 16px;
-  /* backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px); */
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  z-index: 10;
-  isolation: isolate; /* new line — scopes the backdrop-filter blur to this box */
-}
-.project-carousel-image img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  z-index:999
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #ffffff18;
+  border-radius: .75cqw;
+  background: #04060b;
 }
 
-/* ----- Carousel Navigation ----- */
+.project-carousel-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.project-carousel-image button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  overflow: visible;
+}
 
 .project-carousel-nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
+  width: max(42px, 4cqw);
+  height: 30%;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(0 1px 4px black);
+}
+.project-carousel-nav svg { width: max(24px, 3.4cqw); height: auto; }
+.project-carousel-nav-left { left: 0; }
+.project-carousel-nav-right { right: 0; }
+
+.project-indicators {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
   display: flex;
-  align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  font-size: 22px;
-  line-height: 1;
-  color: #eaf3ff;
-  background: rgba(5, 8, 16, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  cursor: pointer;
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease,
-    background 0.2s ease;
-  z-index: 11;
+  align-items: end;
+  background: linear-gradient(transparent, #000c);
 }
-
-.project-carousel-nav:hover {
-  color: #45e6ff;
-  border-color: #45e6ff;
-  background: rgba(5, 8, 16, 0.75);
-  transform: translateY(-50%) scale(1.06);
+.project-indicators button {
+  display: grid;
+  align-items: end;
+  width: max(28px, 2cqw);
+  height: max(36px, 3cqw);
+  transition: width .25s ease;
 }
-
-.project-carousel-nav-left {
-  left: 10px;
+.project-indicators button::after {
+  content: "";
+  height: max(2px, .25cqw);
+  margin: 0 .4cqw .85cqw;
+  background: #ffffff90;
 }
-
-.project-carousel-nav-right {
-  right: 10px;
-}
-
-/* ----- Carousel Content ----- */
+.project-indicators button[aria-current="true"] { width: max(56px, 9.5cqw); }
+.project-indicators button[aria-current="true"]::after { background: white; }
 
 .project-carousel-content {
-  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  text-align: left;
-  padding: 24px 28px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 16px;
-  /* backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px); */
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-  position: relative;
-  z-index: 10;
+  min-height: 36.5cqw;
+  overflow-wrap: anywhere;
+  padding: 1.8cqw;
+  border-radius: .75cqw;
+  background: rgba(18, 18, 18, .86);
+  color: white;
+  font-family: Rajdhani, sans-serif;
 }
 
 .project-carousel-name {
-  font-size: 2rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin: 0 0 2rem;
-  color: white;
-  font-family: "Stretch Pro", sans-serif;
+  font: 700 3cqw/1.2 Orbitron, sans-serif;
+  margin: 0 0 .8cqw;
 }
 
 .project-carousel-paragraph {
-  font-size: 1rem;
-  line-height: 1.3;
-  color: white;
+  font: 500 max(16px, 1.96cqw)/1.4 Rajdhani, sans-serif;
+  color: #ddd;
   margin: 0;
 }
+
+.project-know-more {
+  align-self: flex-end;
+  margin-top: auto;
+  padding-top: .4em;
+  color: #ddd;
+  font: 500 max(14px, 1.35cqw)/1.2 Rajdhani, sans-serif;
+  text-underline-offset: .15em;
+}
+.project-know-more span { display: inline-block; margin-left: .35em; }
+.project-know-more:hover, .project-carousel-nav:hover { color: #45e6ff; }
 
 /* ----- See All ----- */
 
@@ -223,193 +210,73 @@
   transform-origin: center;
 }
 
-/* ----- Background Grid ----- */
-
-.grid {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0.6;
-  background: repeating-linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0.2) 0,
-    rgba(255, 255, 255, 0.2) 1px,
-    transparent 1px,
-    transparent 30px
-  );
+.project-backdrop {
+  --spot-x: 100%;
+  --spot-y: 0%;
+  isolation: isolate;
   pointer-events: none;
+  background: black;
 }
 
-/* ----- Animated Gradient ----- */
-
-/*
-  IMPORTANT:
-  Gradient is now behind all actual project content.
-  It can still animate across the background, but it
-  cannot blend with / distort the project image.
-*/
-
-.gradient {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 60%;
-  height: 90%;
-  z-index: 2;
-  pointer-events: none;
-
-  background: radial-gradient(
-    circle at 20% 40%,
-    rgba(180, 250, 255, 0.9) 0%,
-    rgba(60, 210, 230, 0.75) 35%,
-    rgba(20, 90, 100, 0.35) 60%,
-    transparent 85%
-  );
-
- 
-}
-
-/* ----- Texture ----- */
-
-.texture {
+.project-backdrop,
+.project-texture,
+.project-backdrop::before,
+.project-backdrop::after {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-size: cover;
-  background-position: center;
+}
 
-  -webkit-mask-image: radial-gradient(
-    circle 50vh at -9999px -9999px,
-    black 0%,
-    transparent 100%
-  );
+.project-backdrop::before {
+  content: "";
+  background: repeating-linear-gradient(90deg, #ffffff1f 0 1px, transparent 1px 30px);
+}
 
-  mask-image: radial-gradient(
-    circle 50vh at -9999px -9999px,
-    black 0%,
-    transparent 100%
-  );
+.project-texture {
+  background: center / cover no-repeat;
+  mask-image: radial-gradient(circle 50vh at var(--spot-x) var(--spot-y), black, transparent);
+}
+
+.project-backdrop::after {
+  content: "";
+  background: radial-gradient(circle 50vh at var(--spot-x) var(--spot-y), #67ecff, transparent);
+  mix-blend-mode: color;
 }
 
 /* ----- Responsive ----- */
 
-@media (max-width: 1024px) {
-  .project-heading-fill {
-    margin-left: -2.5%;
-  }
-
-  .project-heading-outline {
-    margin-left: -6.5%;
-  }
+@media (max-width: 760px) {
+  .project-landing-heading { margin: 2rem auto; }
+  .project-carousel { width: 90%; }
+  .project-carousel-card { grid-template-columns: 1fr; gap: 16px; }
+  .project-carousel-image, .project-carousel-content { border-radius: 8px; }
+  .project-carousel-content { padding: 18px; min-height: 160px; }
+  .project-carousel-nav { min-height: 44px; width: 44px; }
+  .project-know-more { padding-block: 12px; }
+  .project-carousel-name { font-size: clamp(22px, 6cqw, 32px); margin-bottom: 8px; }
+  .project-carousel-paragraph { font-size: clamp(16px, 4cqw, 21px); }
+  .project-indicators button::after { margin-bottom: 8px; }
 }
 
 @media (max-width: 700px) {
-  .project-landing-heading {
-    margin: 2rem 0;
-    height: clamp(2.8rem, 15vw, 6rem);
-  }
-
-  .project-heading-fill {
-    margin-left: -1.5%;
-    font-size: clamp(1.75rem, 11vw, 4.5rem);
-  }
-
-  .project-heading-outline {
-    margin-left: -4%;
-    font-size: clamp(2rem, 13vw, 5rem);
-  }
-
-  .project-carousel {
-    margin: 2rem 0;
-  }
-
-  .see-all-container {
-    margin: 2rem 0;
-  }
+  .see-all-container { margin: 2rem 0; }
 }
 
 @media (max-width: 560px) {
-  .project-carousel {
-    padding: 32px 12px;
-  }
-
-  .project-carousel-card {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-  }
-
-  .project-carousel-image {
-    width: 100%;
-  }
-
-  .project-carousel-content {
-    text-align: center;
-    align-items: center;
-    padding: 20px 18px;
-  }
-
   .see-all-projects {
-    padding: 1.1rem 0;
-    font-size: 1rem;
+    width: min(90%, 336px);
+    min-height: 44px;
+    font-size: clamp(.8rem, 3.8vw, 1rem);
   }
-}
-
-@media (max-width: 420px) {
-  .project-landing-heading {
-    height: clamp(2.4rem, 16vw, 4.4rem);
-  }
-
-  .project-heading-fill {
-    margin-left: -1%;
-    font-size: clamp(1.5rem, 11vw, 3.4rem);
-  }
-
-  .project-heading-outline {
-    margin-left: -3%;
-    font-size: clamp(1.8rem, 13vw, 4.1rem);
-  }
-
-  .project-carousel-nav {
-    width: 32px;
-    height: 32px;
-    font-size: 19px;
-  }
-
-  .project-carousel-name {
-    font-size: 16px;
-  }
-
-  .project-carousel-paragraph {
-    font-size: 14px;
+  .see-all-projects span {
+    transform: scaleX(1.2);
   }
 }
 
 /* ----- Reduced Motion ----- */
 
 @media (prefers-reduced-motion: reduce) {
-  .project-carousel-nav,
+  .project-indicators button,
   .see-all-projects {
     transition: none;
   }
-}
-.gradient {
-    position: absolute;
-    left: 40%;
-    top: -10%;
-    width: 40%;
-    height: 60%;
-    z-index: 3; /* was 999 — now sits behind .text (99) and .grid (100), like ProjectLanding's layering */
-    pointer-events: none;
-
-    background: radial-gradient(
-      circle at 20% 40%,
-      rgba(180, 250, 255, 0.9) 0%,
-      rgba(60, 210, 230, 0.75) 35%,
-      rgba(20, 90, 100, 0.35) 60%,
-      transparent 85%
-    );
-
-    /* mix-blend-mode: color;  <- removed, matches ProjectLanding's plain layer approach */
 }

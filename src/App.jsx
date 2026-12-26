@@ -9,7 +9,6 @@ import TeamPage from "./components/Team";
 import ContactUs from "./pages/ContactUs";
 import Preloader from "./components/PreLoader";
 import Projects from "./pages/Projects";
-import ProjectPage from "./components/Project/ProjectPage";
 import ArtworkPage from "./pages/ArtworkPage";
 
 import styles from "./App.module.css";
@@ -24,7 +23,12 @@ const App = () => {
   // Route changed: bring the swipe panel in to cover the screen.
   useEffect(() => {
     if (location.pathname !== displayLocation.pathname) {
-      setStage("cover");
+      const inProjects = (path) => /^\/projects(?:\/|$)/.test(path);
+      if (inProjects(location.pathname) && inProjects(displayLocation.pathname)) {
+        setDisplayLocation(location);
+      } else {
+        setStage("cover");
+      }
     }
   }, [location, displayLocation]);
 
@@ -67,8 +71,7 @@ const App = () => {
           <Route path="/about" element={<About />} />
           <Route path="/contactus" element={<ContactUs />} />
           <Route path="/team" element={<TeamPage />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:name" element={<ProjectPage />} />
+          <Route path="/projects/:name?" element={<Projects />} />
           <Route path="/artwork" element={<ArtworkPage />} />
         </Routes>
       </div>

@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 
 export default function ScrollToTop() {
   const { pathname } = useLocation();
+  const page = pathname.replace(/^\/projects\/.*$/, "/projects");
 
   useEffect(() => {
     window.scrollTo({
@@ -10,7 +11,7 @@ export default function ScrollToTop() {
       left: 0,
       behavior: "instant", // or simply use window.scrollTo(0, 0)
     });
-  }, [pathname]);
+  }, [page]);
 
   return null;
 }

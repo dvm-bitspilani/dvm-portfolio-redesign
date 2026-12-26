@@ -1,158 +1,97 @@
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import Navbar from "../Navbar";
-import projects from "./projectsData";
+import { useLayoutEffect, useRef } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { ChevronLeft, ChevronRight, ChevronsDown } from "lucide-react";
 import "./ProjectPage.css";
 
-export default function ProjectPage() {
-  const { name } = useParams();
+export default function ProjectPage({ id, projects }) {
+  const dialog = useRef(null);
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const index = projects.findIndex(p => p.id === id);
+  const project = projects[index];
 
-  const index = projects.findIndex((p) => p.id === name);
-  const project = index >= 0 ? projects[index] : null;
+  useLayoutEffect(() => {
+    const modal = dialog.current;
+    const gridScroll = window.scrollY;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    modal.showModal();
+    return () => {
+      modal.close();
+      window.scrollTo({ top: gridScroll, behavior: "instant" });
+    };
+  }, []);
 
-  const isVideo = project?.type === "video";
+  useLayoutEffect(() => {
+    dialog.current.scrollTop = 0;
+  }, [id]);
 
-  const images = !project || isVideo
-    ? []
-    : Array.from(
-        new Set(
-          [project.heroImage, ...(project.gallery || []), project.mockup].filter(Boolean)
-        )
-      );
-
-  const [activeImage, setActiveImage] = useState(0);
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    setActiveImage(0);
-    setCopied(false);
-  }, [name]);
-
-  if (!project) {
-    return (
-      <div>
-        <Navbar />
-        <div className="proj-detail-page">
-          <div className="proj-detail-page__not-found">
-            <p>We couldn't find that project.</p>
-            <Link to="/projects">Back to Projects</Link>
-          </div>
-        </div>
-      </div>
-    );
+  function close() {
+    if (state?.fromGrid) navigate(-1);
+    else navigate("/projects", { replace: true });
   }
 
-  const goToOffset = (offset) => {
-    const total = projects.length;
-    const next = (index + offset + total) % total;
-    navigate(`/projects/${projects[next].id}`);
-  };
+  function step(offset) {
+    const next = projects[(index + offset + projects.length) % projects.length];
+    navigate(`/projects/${next.id}`, { replace: true, state });
+  }
 
- 
+  const images = [...new Set([project?.heroImage, ...(project?.gallery || []), project?.mockup].filter(Boolean))];
 
   return (
-    <div>
-      <Navbar />
-
-      <div className="proj-detail-page">
-        <Link to="/projects" className="proj-detail-page__back">
-          ‹ Back to Projects
-        </Link>
-
-        <article className="proj-detail">
-          <div className="proj-detail__stage">
-           
-
-            <div className="proj-detail__media">
-              {isVideo ? (
-                <div className="proj-detail__video">
-                  <iframe
-                    src={`https://www.youtube.com/embed/${project.youtubeId}`}
-                    title={project.name}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-              ) : (
-                <>
-                  <img
-                    src={images[activeImage]}
-                    alt={project.name}
-                    className="proj-detail__image"
-                  />
+    <dialog
+      className="proj-modal"
+      ref={dialog}
+      aria-label={project?.name || "Project unavailable"}
+      onCancel={event => { event.preventDefault(); close(); }}
+      onClick={event => { if (event.target === event.currentTarget) close(); }}
+      onKeyDown={event => {
+        if (!project || event.altKey || event.metaKey) return;
+        if (event.key === "ArrowLeft") step(-1);
+        if (event.key === "ArrowRight") step(1);
+      }}
+    >
+      <button className="proj-close" onClick={close} aria-label="Close project">×</button>
+      {project ? (
+        <>
+          <button className="proj-prev" aria-label="Previous project" onClick={() => step(-1)}><ChevronLeft /></button>
+          <button className="proj-next" aria-label="Next project" onClick={() => step(1)}><ChevronRight /></button>
+          <article className="proj-detail">
+            {project.youtubeId ? (
+              <iframe className="proj-hero" title={project.name}
+                src={`https://www.youtube.com/embed/${project.youtubeId}`} allowFullScreen />
+            ) : images.length ? (
+              <img className="proj-hero" src={images[0]} alt={project.name} />
+            ) : <div className="proj-hero">Preview unavailable</div>}
+            <section className="proj-info">
+              <h2>{project.name}</h2>
+              <div className="proj-columns">
+                {project.text1 && <p>{project.text1}</p>}
+                <div>
+                  {project.text2 && <p>{project.text2}</p>}
                   {project.websiteLink && (
-                    <a
-                      className="proj-detail__cta"
-                      href={project.websiteLink}
-                      target="_blank"
-                      rel="noreferrer noopener"
-                    >
-                      Visit Site
+                    <a href={project.websiteLink} target="_blank" rel="noopener noreferrer">
+                      {project.youtubeId ? "Watch on YouTube" : project.categories.includes("AppDev") ? "Open App" : "Launch Website"} →
                     </a>
                   )}
-                </>
-              )}
-            </div>
-
-            
-          </div>
-          <div className="proj-detail__body">
-            <div className="proj-detail__heading">
-              <h2 className="proj-detail__title">{project.name}</h2>
-              <div className="proj-detail__tags">
-                {project.categories.map((c) => (
-                  <span key={c} className="proj-detail__tag">
-                    {c}
-                  </span>
-                ))}
-                {project.date && <span className="proj-detail__date">{project.date}</span>}
+                  <div className="proj-facts">
+                    Teams Involved - {project.categories.join(", ")}
+                    {project.date && <div>Date - {project.date}</div>}
+                  </div>
+                </div>
               </div>
-            </div>
-
-            {(project.text1 || project.text2) && (
-              <div className="proj-detail__columns">
-                {project.text1 && <p className="proj-detail__text">{project.text1}</p>}
-                {project.text2 && <p className="proj-detail__text">{project.text2}</p>}
-              </div>
-            )}
-
-            <div className="proj-detail__actions">
-              {project.websiteLink && (
-                <a
-                  className="proj-detail__link-btn"
-                  href={project.websiteLink}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                >
-                  {isVideo ? "Watch on YouTube ↗" : "Open Project ↗"}
-                </a>
-              )}
-             
-            </div>
-          </div>
-          {!isVideo && images.length > 1 && (
-            <div className="proj-detail__thumbs">
-              {images.map((src, i) => (
-                <button
-                  key={src + i}
-                  type="button"
-                  className={
-                    "proj-detail__thumb" +
-                    (i === activeImage ? " proj-detail__thumb--active" : "")
-                  }
-                  onClick={() => setActiveImage(i)}
-                  aria-label={`Show image ${i + 1}`}
-                >
-                  <img src={src} alt="" />
-                </button>
+            </section>
+            {images.length > 1 && <>
+              <button className="proj-more" aria-label="Scroll to project images"
+                onClick={event => event.currentTarget.nextElementSibling.scrollIntoView({ behavior: "smooth" })}>
+                <ChevronsDown />
+              </button>
+              {images.slice(1).map((src, i) => (
+                <img className="proj-extra" key={src} src={src} loading="lazy" alt={`${project.name} preview ${i + 2}`} />
               ))}
-            </div>
-          )}
-
-          
-        </article>
-      </div>
-    </div>
+            </>}
+          </article>
+        </>
+      ) : <p className="proj-detail">Project unavailable</p>}
+    </dialog>
   );
 }

@@ -1,39 +1,22 @@
-.filter-tabs {
+.proj-page .filter-tabs {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 2rem;
-  margin: 0 auto 40px;
-  padding: 6px;
-  width: fit-content;
-  max-width: calc(100% - 32px);
-  
+  gap: 2.5vw;
+  margin-bottom: clamp(24px, 3.2vw, 54px);
 }
-
 .filter-tabs__tab {
-  padding: 9px 20px;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-
+  background: #141517e6;
   color: white;
-  background: none;
-  border: none;
+  font: 500 clamp(14px, 1.85vw, 28px)/1.2 Rajdhani, sans-serif;
+  width: clamp(88px, 10vw, 160px);
+  padding: .2em 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
   cursor: pointer;
-  font-family: inherit;
-  white-space: nowrap;
-  border:white 2px solid;
-  border-radius:10px;
-  transition: color 0.2s ease, background 0.2s ease;
 }
-
-.filter-tabs__tab:hover {
-  color: black;
-  background-color:white
-}
-
-.filter-tabs__tab--active {
-  color:black;
-  background-color:white
+.filter-tabs__tab:hover { border-color: #fff9; }
+.filter-tabs__tab--active { background: #fafafa; color: #050505; font-weight: 600; }
+@media (max-width: 580px) {
+  .proj-page .filter-tabs { gap: 1vw; }
+  .filter-tabs__tab { width: 18.5%; min-height: 36px; font-size: clamp(11px, 3.4vw, 16px); }
 }

@@ -1,23 +1,19 @@
-import React from "react";
 import { Link } from "react-router-dom";
+import { Play } from "lucide-react";
 import "./ProjectCard.css";
 
 export default function ProjectCard({ project }) {
-  const isVideo = project.type === "video";
-  const thumb = isVideo
+  const thumb = project.youtubeId
     ? `https://img.youtube.com/vi/${project.youtubeId}/hqdefault.jpg`
-    : project.heroImage;
+    : project.heroImage || project.mockup || project.gallery[0];
 
   return (
-    <Link to={`/projects/${project.id}`} className="project-card">
-      <span className="project-card__thumb">
-        <img src={thumb} alt="" loading="lazy" />
-        {isVideo && <span className="project-card__play"  />}
-        <span className="project-card__glow"  />
-      </span>
-
+    <Link to={`/projects/${project.id}`} state={{ fromGrid: true }} className="project-card">
+      {thumb && <img src={thumb} alt="" loading="lazy" />}
+      {project.youtubeId && <Play aria-hidden="true" />}
       <span className="project-card__meta">
-        <span className="project-card__name">{project.name}</span>
+        <strong>{project.name}</strong>
+        <span>Know More →</span>
       </span>
     </Link>
   );

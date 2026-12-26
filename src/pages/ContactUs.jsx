@@ -1,5 +1,4 @@
 import React, { useRef, useEffect } from "react";
-import Navbar from "../components/Navbar";
 import "../components/ContactUs.css";
 import bg3 from "../assests/bg_3.png";
 import { gsap } from "gsap";
@@ -188,10 +187,10 @@ export default function ContactUs() {
         ></div>
 
         <div className="contact-heading">
-          <div ref={headingRef} className="contact-heading-fill">
+          <h2 ref={headingRef} className="contact-heading-fill">
             CONTACT US
-          </div>
-          <div ref={headingOutlineRef} className="contact-heading-outline">
+          </h2>
+          <div ref={headingOutlineRef} className="contact-heading-outline" aria-hidden="true">
             CONTACT US
           </div>
         </div>
@@ -209,6 +208,7 @@ export default function ContactUs() {
             type="text"
             name="name"
             placeholder="Name"
+            aria-label="Name"
             className="contact-form-input"
             autoComplete="name"
           />
@@ -217,6 +217,7 @@ export default function ContactUs() {
             type="email"
             name="email"
             placeholder="Email"
+            aria-label="Email"
             className="contact-form-input"
             autoComplete="email"
           />
@@ -224,7 +225,8 @@ export default function ContactUs() {
             ref={numberRef}
             type="tel"
             name="number"
-            placeholder="Mobile Number"
+            placeholder="Mobile number"
+            aria-label="Mobile number"
             className="contact-form-input"
             autoComplete="tel"
           />
@@ -232,14 +234,15 @@ export default function ContactUs() {
             ref={messageRef}
             name="message"
             placeholder="Message"
+            aria-label="Message"
             className="contact-form__textarea"
             rows={5}
           />
 
           <button type="submit" className="contact-form-submit">
-  <span>Submit</span>
-  <img src={arrow} alt="Arrow" className="submit-arrow" />
-</button>
+            <span>Submit</span>
+            <img src={arrow} alt="" className="submit-arrow" />
+          </button>
         </form>
 
         <div ref={gradientRef} className="gradient"></div>
