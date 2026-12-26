@@ -5,6 +5,10 @@ import Navbar from "../components/Navbar"
 import Ham from "../components/Ham";
 import ArtworkCard from "../components/ArtworkCard";
 import artworks from "../data/artworks";
+import {
+  NET_EASE, OUTER_RANGE, INNER_CROSS_AMPLITUDE, TOP_BOTTOM_AMPLIFY,
+  INNER_V_MAIN_AMPLITUDE, clamp, lerp,
+} from "../components/artworkGrid";
 
 import "../components/ArtworkPage.css";
 
@@ -71,26 +75,6 @@ const BOW = {
   topY: 0.16 + NET_Y_SHIFT, bottomY: 0.82 + NET_Y_SHIFT    // top/bottom edges bow inward vertically
 };
 
-// how far the mouse can push the outer curves' control points (wider = more bend)
-const OUTER_RANGE = { lo: 0.06, hi: 0.94 };
-
-// how strongly the inner curves' "fixed" axis reacts to the cross-mouse coordinate
-const INNER_CROSS_AMPLITUDE = 0.22;
-
-// amplify the top/bottom outer curves' reaction to the mouse a bit more than 1:1
-const TOP_BOTTOM_AMPLIFY = 1.35;
-
-// damp the inner vertical curve's reaction to the mouse's main axis (less responsive)
-const INNER_V_MAIN_AMPLITUDE = 0.55;
-
-// net-shape mouse position ease factor: `target` is set immediately from raw
-// input (and reset to the centre whenever the cursor is outside the net);
-// `smooth` eases toward it every frame so entering/leaving the net glides
-// instead of snapping.
-const NET_EASE = 0.14;
-
-function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
-function lerp(a, b, t) { return a + (b - a) * t; }
 function lerpPt(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t)]; }
 function s(p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }
 function fpt(f, w, h) { return [f[0] * w, f[1] * h]; }

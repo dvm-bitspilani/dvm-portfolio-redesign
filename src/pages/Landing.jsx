@@ -7,6 +7,7 @@ import Blog from "../components/Blog_Land";
 import Legacy from "../components/Legacy";
 import Ham from "../components/Ham";
 import ProjectLanding from "./ProjectLanding";
+import ArtworkLanding from "./ArtworkLanding";
 import ContactUs from "./ContactUs";
 
 const Landing = () => {
@@ -34,6 +35,7 @@ const Landing = () => {
       <Blog  onHamClick={() => setIsHamOpen(true)} />
       <Legacy />
       <ProjectLanding />
+      <ArtworkLanding />
       <ContactUs />
       {isHamOpen && (
         <Ham onClose={() => setIsHamOpen(false)} />
