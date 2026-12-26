@@ -2,7 +2,6 @@ import styles from "./Blog.module.css";
 import arrow from "../assests/arrow.png";
 import Card from "./blogs/BlogCard";
 import { Link } from "react-router-dom";
-import bg3 from "../assests/bg_3.png";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, useEffect, useState } from "react";
@@ -12,13 +11,9 @@ gsap.registerPlugin(ScrollTrigger);
 const MOBILE_BREAKPOINT = 768;
 
 const Blog = () => {
-  const textureRef = useRef(null);
-  const gradientRef = useRef(null);
-  const containerRef = useRef(null);
   const logoRef = useRef(null);
   const blog_out = useRef(null);
   const blog = useRef(null);
-  const gradientPos = useRef({ x: 0, y: 0 });
   const blogsRef = useRef(null);
   const [clickedCard, setClickedCard] = useState(null);
 
@@ -36,59 +31,6 @@ const Blog = () => {
   }, []);
 
   const cardLimit = isMobile ? 2 : 3;
-
-  useEffect(() => {
-    const updateMask = () => {
-      if (!textureRef.current) return;
-
-      const { x, y } = gradientPos.current;
-      const centerX = x + window.innerWidth * 1;
-      const centerY = y + window.innerHeight * 0.3;
-
-      const mask = `radial-gradient(circle 40vw at ${centerX}px ${centerY}px, black 0%, transparent 100%)`;
-
-      textureRef.current.style.webkitMaskImage = mask;
-      textureRef.current.style.maskImage = mask;
-    };
-
-    updateMask();
-      gsap.to([textureRef.current, gradientRef.current], {
-        opacity: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 70%",
-          end: "top 25%",
-          scrub: true,
-        },
-      });
-    const ctx = gsap.context(() => {
-      gsap.to(gradientPos.current, {
-        x: -window.innerWidth * 1.5,
-        y: window.innerHeight,
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 10%",
-          end: "bottom -100%",
-          scrub: 1,
-        },
-        onUpdate: updateMask,
-      });
-
-      gsap.to(gradientRef.current, {
-        x: -window.innerWidth * 1.5,
-        y: window.innerHeight,
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 10%",
-          end: "bottom -100%",
-          scrub: 1,
-        },
-      });
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
 
   useEffect(() => {
     gsap.from(blog.current, {
@@ -115,7 +57,6 @@ const Blog = () => {
       },
     });
   }, []);
-
 
   useEffect(() => {
     const cards = blogsRef.current.children;
@@ -155,21 +96,10 @@ const Blog = () => {
   }, [cardLimit]);
 
   return (
-    <div ref={containerRef} className={styles.container}>
-      <div className={styles.grid}></div>
-      <div
-        style={{ backgroundImage: `url(${bg3})` }}
-        ref={textureRef}
-        className={styles.texture}
-      ></div>
+    <div data-light-x="88" className={styles.container}>
         <div className={styles.imageContainer}>
-          <div ref={blog}  alt="Blog" className={styles.image} >BLOGS</div>
-          <div
-            ref={blog_out}
-          
-            alt="Blog"
-            className={styles.image1}
-          >BLOGS</div>
+          <div ref={blog} className={styles.image}>BLOGS</div>
+          <div ref={blog_out} className={styles.image1}>BLOGS</div>
         </div>
 
         <div
@@ -206,8 +136,6 @@ const Blog = () => {
           <div className={styles.visualMedia}>VISUAL MEDIA</div>
         </div>
       </div> */}
-
-      <div ref={gradientRef} className={styles.gradient}></div>
     </div>
   );
 };

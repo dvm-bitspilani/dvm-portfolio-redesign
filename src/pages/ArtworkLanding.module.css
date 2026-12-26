@@ -1,6 +1,4 @@
 .section {
-  --light-x: 50%;
-  --light-y: 12vh;
   isolation: isolate;
   position: relative;
   display: flex;
@@ -11,29 +9,20 @@
   padding: clamp(80px, 10svh, 150px) 0 4svh;
   overflow: hidden;
   color: white;
-  background: black;
 }
 
-.texture, .grid, .net svg {
+.net svg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
   z-index: -1;
-}
-
-.texture {
-  background: url("../assests/bg_3.png") center / cover;
-  mask-image: radial-gradient(circle 50vh at var(--light-x) var(--light-y), black, transparent);
-}
-
-.grid, .net svg {
   fill: none;
-  stroke: #ffffff19;
+  stroke: #ffffff35;
 }
 
-.grid path, .net path {
+.net path {
   vector-effect: non-scaling-stroke;
 }
 
@@ -66,8 +55,6 @@
   padding: 7svh 9% 4svh;
   gap: 10%;
 }
-
-.net svg { stroke: #ffffff35; }
 
 .preview {
   width: min(100%, 68svh, 590px);
@@ -119,7 +106,7 @@
 
 @media (max-width: 767px) {
   .section { padding-block: 90px 48px; }
-  .grid path:nth-child(even), .net svg { display: none; }
+  .net svg { display: none; }
   .net {
     grid-template-columns: 1fr;
     gap: 24px;

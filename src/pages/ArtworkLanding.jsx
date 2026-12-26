@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   NET_EASE, OUTER_RANGE, INNER_CROSS_AMPLITUDE, TOP_BOTTOM_AMPLIFY,
   INNER_V_MAIN_AMPLITUDE, clamp, lerp,
@@ -9,8 +8,6 @@ import {
 import artworks from "../data/artworks";
 import arrow from "../assests/arrow.png";
 import styles from "./ArtworkLanding.module.css";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const featured = artworks.filter(art => [1, 18].includes(art.id));
 
@@ -23,26 +20,11 @@ function netPath(x, y) {
 }
 
 export default function ArtworkLanding() {
-  const section = useRef(null);
   const net = useRef(null);
   const path = useRef(null);
 
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.to(section.current, {
-        "--light-x": "10%",
-        "--light-y": () => `${section.current.offsetHeight + window.innerHeight * .28}px`,
-        ease: "none",
-        scrollTrigger: {
-          trigger: section.current,
-          start: "top 10%",
-          end: "bottom 55%",
-          scrub: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-    });
     media.add("(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
       const area = net.current;
       const curve = path.current;
@@ -77,15 +59,7 @@ export default function ArtworkLanding() {
   }, []);
 
   return (
-    <section className={styles.section} ref={section} aria-label="Artwork">
-      <div className={styles.texture} aria-hidden="true" />
-      <svg className={styles.grid} viewBox="0 0 1000 650" preserveAspectRatio="none" aria-hidden="true">
-        {Array.from({ length: 53 }, (_, i) => {
-          const x = 500 + (i - 26) * 19;
-          const end = x + (x - 500) * .1;
-          return <path key={i} d={`M${end} 0 Q${x} 10 ${x} 60 V590 Q${x} 640 ${end} 650`} />;
-        })}
-      </svg>
+    <section className={styles.section} data-light-x="50" aria-label="Artwork">
       <h2 className={styles.title} aria-label="Artwork">ARTWORK</h2>
       <div className={styles.net} ref={net}>
         <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">

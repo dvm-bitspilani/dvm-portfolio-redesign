@@ -4,13 +4,11 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import projects from "../components/Project/projectsData";
 import apogee25 from "../assests/img/project-imgs/hero/apogee25-hero-min.png";
 import appPreview from "../assests/img/project-imgs/hero/apogee22-hero-min.png";
-import bg3 from "../assests/bg_3.png";
 import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import arrow from "../assests/arrow.png";
-
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -40,7 +38,6 @@ const cards = [
 export default function ProjectLanding() {
   const [index, setIndex] = useState(0);
   const containerRef = useRef(null);
-  const backgroundRef = useRef(null);
   const headingRef = useRef(null);
   const headingOutlineRef = useRef(null);
   const cardRef = useRef(null);
@@ -49,19 +46,6 @@ export default function ProjectLanding() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.to(backgroundRef.current, {
-        "--spot-x": "0%",
-        "--spot-y": "100%",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 50%",
-          end: "bottom -100%",
-          scrub: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-
-
       gsap.from(headingRef.current, {
         y: -100,
         x: 100,
@@ -146,11 +130,7 @@ export default function ProjectLanding() {
   const card = cards[index];
 
   return (
-    <div ref={containerRef} className="project-landing">
-      <div className="project-backdrop" ref={backgroundRef} aria-hidden="true">
-        <div className="project-texture" style={{ backgroundImage: `url(${bg3})` }} />
-      </div>
-
+    <div ref={containerRef} data-light-x="88" className="project-landing">
       <div className="project-landing-heading">
         <div ref={headingRef} className="project-heading-fill" >
           PROJECTS
@@ -215,7 +195,6 @@ export default function ProjectLanding() {
     <img src={arrow} alt="Arrow" className="projects-arrow" />
   </Link>
 </div>
-
     </div>
   );
 }

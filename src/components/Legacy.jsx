@@ -7,7 +7,6 @@ import google from "../assests/Legacy/google.png";
 import microsoft from "../assests/Legacy/microsoft.png";
 import meta from "../assests/Legacy/meta.png";
 import imc from "../assests/Legacy/imc.png";
-import bg3 from "../assests/bg_3.png";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
@@ -108,8 +107,6 @@ const computeBranchNodes = (key, center, wrapperSize) => {
 
 const Legacy = () => {
   const containerRef = useRef(null);
-  const textureRef = useRef(null);
-  const gradientRef = useRef(null);
   const wrapperRef = useRef(null);
   const googleRef = useRef(null);
   const microsoftRef = useRef(null);
@@ -120,7 +117,6 @@ const Legacy = () => {
   const img3Ref = useRef(null);
   const headerRef = useRef(null);
   const headerFillRef = useRef(null);
-  const gradientPos = useRef({ x: 0, y: 0 });
 
   // Refs to the connecting-graph lines (base + gradient overlay pair)
   const lineRefs = useRef([]);
@@ -387,54 +383,6 @@ const Legacy = () => {
   }, []);
 
   useEffect(() => {
-    const updateMask = () => {
-      if (!textureRef.current) return;
-      const { x, y } = gradientPos.current;
-      const centerX = x + window.innerWidth * 0.1;
-      const centerY = y + window.innerHeight * 0.28;
-
-      const mask = `radial-gradient(circle 40vw at ${centerX}px ${centerY}px, black 0%, transparent 100%)`;
-      textureRef.current.style.webkitMaskImage = mask;
-      textureRef.current.style.maskImage = mask;
-    };
-    updateMask();
-    gsap.to([textureRef.current, gradientRef.current], {
-      opacity: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top 70%",
-        end: "top 25%",
-        scrub: true,
-      },
-    });
-    gsap.to(gradientPos.current, {
-      x: window.innerWidth * 1,
-      y: window.innerHeight * 1,
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top 50%",
-        end: "bottom -100%",
-        scrub: 1,
-      },
-      onUpdate: updateMask,
-    });
-  }, []);
-
-  useEffect(() => {
-    gsap.to(gradientRef.current, {
-      x: window.innerWidth * 1,
-      y: window.innerHeight * 1,
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top 10%",
-        end: "bottom -100%",
-        scrub: 1,
-      },
-    });
-  }, []);
-
-  useEffect(() => {
     gsap.from(headerRef.current, {
       y: -100,
       x: 100,
@@ -588,14 +536,7 @@ const Legacy = () => {
   const isAnyActive = Boolean(hoveredKey || focusKey);
 
   return (
-    <div className={styles.container} ref={containerRef} id="legacy">
-      <div className={styles.grid}></div>
-      <div
-        style={{ backgroundImage: `url(${bg3})` }}
-        ref={textureRef}
-        className={styles.texture}
-      ></div>
-
+    <div data-light-x="12" className={styles.container} ref={containerRef} id="legacy">
       <div className={styles.header}>
         <div alt="Header" ref={headerRef} className={styles.headerImage}>
           LEGACY
@@ -833,7 +774,6 @@ const Legacy = () => {
           <h1 className={styles.vm}>VISUAL MEDIA</h1>
         </div>
       </div> */}
-      <div ref={gradientRef} className={styles.gradient}></div>
     </div>
   );
 };

@@ -1,0 +1,22 @@
+.page {
+  isolation: isolate;
+  background: black;
+}
+
+.backdrop {
+  --light: 60% 24%;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #ffffff1f 0 1px, transparent 1px 30px);
+}
+
+.backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#67ecff, #67ecff), url("../assests/bg_3.png") center / cover;
+  background-blend-mode: color;
+  mask-image: radial-gradient(circle clamp(32svh, 40vw, 70svh) at var(--light), black, transparent);
+}

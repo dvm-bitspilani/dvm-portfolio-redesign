@@ -210,38 +210,6 @@
   transform-origin: center;
 }
 
-.project-backdrop {
-  --spot-x: 100%;
-  --spot-y: 0%;
-  isolation: isolate;
-  pointer-events: none;
-  background: black;
-}
-
-.project-backdrop,
-.project-texture,
-.project-backdrop::before,
-.project-backdrop::after {
-  position: absolute;
-  inset: 0;
-}
-
-.project-backdrop::before {
-  content: "";
-  background: repeating-linear-gradient(90deg, #ffffff1f 0 1px, transparent 1px 30px);
-}
-
-.project-texture {
-  background: center / cover no-repeat;
-  mask-image: radial-gradient(circle 50vh at var(--spot-x) var(--spot-y), black, transparent);
-}
-
-.project-backdrop::after {
-  content: "";
-  background: radial-gradient(circle 50vh at var(--spot-x) var(--spot-y), #67ecff, transparent);
-  mix-blend-mode: color;
-}
-
 /* ----- Responsive ----- */
 
 @media (max-width: 760px) {

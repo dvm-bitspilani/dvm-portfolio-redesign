@@ -1,6 +1,5 @@
 import React, { useRef, useEffect } from "react";
 import "../components/ContactUs.css";
-import bg3 from "../assests/bg_3.png";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import arrow from "../assests/arrow.png";
@@ -21,63 +20,12 @@ export default function ContactUs() {
   const messageRef = useRef(null);
 
   const containerRef = useRef(null);
-  const textureRef = useRef(null);
-  const gradientRef = useRef(null);
-  const gradientPos = useRef({ x: 0, y: 0 });
   const headingRef = useRef(null);
   const headingOutlineRef = useRef(null);
   const formWrapRef = useRef(null);
 
   useEffect(() => {
-    const updateMask = () => {
-      if (!textureRef.current) return;
-      const { x, y } = gradientPos.current;
-      const centerX = x + window.innerWidth * 0.1;
-      const centerY = y + window.innerHeight * 0.28;
-
-      const mask = `radial-gradient(circle 50vh at ${centerX}px ${centerY}px, black 0%, transparent 100%)`;
-      textureRef.current.style.webkitMaskImage = mask;
-      textureRef.current.style.maskImage = mask;
-    };
-
-    updateMask();
-    gsap.to([textureRef.current, gradientRef.current], {
-      opacity: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top 10%",
-        end: "top 100%",
-        scrub: true,
-      },
-    });
-
     const ctx = gsap.context(() => {
-      // Drive the texture "bubble" mask on scroll
-      gsap.to(gradientPos.current, {
-        x: window.innerWidth * 1.5,
-        y: window.innerHeight,
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 30%",
-          end: "bottom -100%",
-          scrub: 1,
-        },
-        onUpdate: updateMask,
-      });
-
-      // Move the cyan gradient overlay in sync, same as About/ProjectLanding
-      gsap.to(gradientRef.current, {
-        x: window.innerWidth * 1.5,
-        y: window.innerHeight * 1,
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 10%",
-          end: "bottom -100%",
-          scrub: 1,
-        },
-      });
-
       // Heading fill layer: drops in from the top-right
       gsap.from(headingRef.current, {
         y: -100,
@@ -178,14 +126,7 @@ export default function ContactUs() {
 
   return (
     <div>
-      <div ref={containerRef} className="contact-page">
-        <div className="grid"></div>
-        <div
-          style={{ backgroundImage: `url(${bg3})` }}
-          ref={textureRef}
-          className="texture"
-        ></div>
-
+      <div ref={containerRef} data-light-x="12" className="contact-page">
         <div className="contact-heading">
           <h2 ref={headingRef} className="contact-heading-fill">
             CONTACT US
@@ -244,8 +185,6 @@ export default function ContactUs() {
             <img src={arrow} alt="" className="submit-arrow" />
           </button>
         </form>
-
-        <div ref={gradientRef} className="gradient"></div>
       </div>
     </div>
   );

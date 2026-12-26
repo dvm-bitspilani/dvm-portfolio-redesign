@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 
 import Navbar from "../components/Navbar";
 import LandingPage from "../components/HomePage";
+import LandingBackground from "../components/LandingBackground";
 import Blog from "../components/Blog_Land";
 import Legacy from "../components/Legacy";
 import Ham from "../components/Ham";
@@ -31,12 +32,14 @@ const Landing = () => {
     <>
       <Navbar onHamClick={() => setIsHamOpen(true)} />
 
-      <LandingPage />
-      <Blog  onHamClick={() => setIsHamOpen(true)} />
-      <Legacy />
-      <ProjectLanding />
-      <ArtworkLanding />
-      <ContactUs />
+      <LandingBackground>
+        <LandingPage />
+        <Blog onHamClick={() => setIsHamOpen(true)} />
+        <Legacy />
+        <ProjectLanding />
+        <ArtworkLanding />
+        <ContactUs />
+      </LandingBackground>
       {isHamOpen && (
         <Ham onClose={() => setIsHamOpen(false)} />
       )}

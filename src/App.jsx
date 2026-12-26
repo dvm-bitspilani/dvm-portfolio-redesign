@@ -2,6 +2,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import Land from "./pages/Landing";
+import LandingBackground from "./components/LandingBackground";
 import ScrollToTop from "./components/ScrollToTop";
 import Blog from "./pages/Blog";
 import About from "./components/About";
@@ -68,8 +69,8 @@ const App = () => {
         <Routes location={displayLocation}>
           <Route path="/" element={<Land />} />
           <Route path="/blog" element={<Blog />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contactus" element={<ContactUs />} />
+          <Route path="/about" element={<LandingBackground><About /></LandingBackground>} />
+          <Route path="/contactus" element={<LandingBackground><ContactUs /></LandingBackground>} />
           <Route path="/team" element={<TeamPage />} />
           <Route path="/projects/:name?" element={<Projects />} />
           <Route path="/artwork" element={<ArtworkPage />} />

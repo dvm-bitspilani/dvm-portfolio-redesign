@@ -3,69 +3,19 @@ import { SplitText } from "gsap/SplitText";
 import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import bg3 from "../assests/bg_3.png";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const About = () => {
-  const textureRef = useRef(null);
-  const gradientRef = useRef(null);
   const containerRef = useRef(null);
   const about_outlineRef = useRef(null);
   const about_ref = useRef(null);
-  const gradientPos = useRef({ x: 0, y: 0 });
   const paraRef = useRef(null);
   const para1Ref = useRef(null);
   const para2Ref = useRef(null);
 
   useEffect(() => {
-    const tl = gsap.timeline();
-    const updateMask = () => {
-      if (!textureRef.current) return;
-      const { x, y } = gradientPos.current;
-      const centerX = x + window.innerWidth * 0.09;
-      const centerY = y + window.innerHeight * 0.25;
-
-      const mask = `radial-gradient(circle 40vw at ${centerX}px ${centerY}px, black 0%, transparent 100%)`;
-      textureRef.current.style.webkitMaskImage = mask;
-      textureRef.current.style.maskImage = mask;
-    };
-
-    updateMask();
-
     const ctx = gsap.context(() => {
-      gsap.to(gradientPos.current, {
-        x: window.innerWidth * 1.5,
-        y: window.innerHeight * 1.5,
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 50%",
-          end: "bottom -100%",
-          scrub: 1,
-        },
-        onUpdate: updateMask,
-      });
-      gsap.to([textureRef.current, gradientRef.current], {
-        opacity: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 70%",
-          end: "top 25%",
-          scrub: true,
-        },
-      });
-      gsap.to(gradientRef.current, {
-        x: window.innerWidth * 1.5,
-        y: window.innerHeight * 1.5,
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: "top 10%",
-          end: "bottom -100%",
-          scrub: 1,
-        },
-      });
-
       gsap.from(about_ref.current, {
         y: 100,
         x: -100,
@@ -89,7 +39,6 @@ const About = () => {
           end: "top",
         },
       });
-
 
       const refs = [paraRef, para1Ref, para2Ref];
       const splits = refs
@@ -119,63 +68,13 @@ const About = () => {
           ease: "power2.out",
         });
       });
-
-      // --- Pin the section for ~1 second once fully scrolled into view ---
-      let isLocked = false;
-
-      const lockScrollFor = (ms) => {
-        if (isLocked) return;
-        isLocked = true;
-
-        const preventScroll = (e) => e.preventDefault();
-        window.addEventListener("wheel", preventScroll, { passive: false });
-        window.addEventListener("touchmove", preventScroll, {
-          passive: false,
-        });
-
-        const blockKeys = (e) => {
-          const keys = [
-            "ArrowUp",
-            "ArrowDown",
-            "PageUp",
-            "PageDown",
-            " ",
-            "Home",
-            "End",
-          ];
-          if (keys.includes(e.key)) e.preventDefault();
-        };
-        window.addEventListener("keydown", blockKeys, { passive: false });
-
-        setTimeout(() => {
-          window.removeEventListener("wheel", preventScroll);
-          window.removeEventListener("touchmove", preventScroll);
-          window.removeEventListener("keydown", blockKeys);
-          isLocked = false;
-        }, ms);
-      };
-
-      ScrollTrigger.create({
-        trigger: containerRef.current,
-        start: "top top", // fires once the section fully reaches the top of viewport
-        onEnter: () => lockScrollFor(500),
-        onEnterBack: () => lockScrollFor(500), // also lock when scrolling back up into it
-      });
-      // --- end pin effect ---
     }, containerRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <div id="about-container" ref={containerRef} className={styles.container}>
-      <div className={styles.grid}></div>
-      <div
-        style={{ backgroundImage: `url(${bg3})` }}
-        ref={textureRef}
-        className={styles.texture}
-      ></div>
-
+    <div data-light-x="12" id="about-container" ref={containerRef} className={styles.container}>
       <div className={styles.head}>
         <div className={styles.titleWrapper}>
           <div ref={about_ref} className={styles.image}>
@@ -211,8 +110,6 @@ const About = () => {
           <div className={styles.visualMedia}>VISUAL MEDIA</div>
         </div>
       </div> */}
-
-      <div ref={gradientRef} className={styles.gradient}></div>
     </div>
   );
 };

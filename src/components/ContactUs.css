@@ -124,60 +124,6 @@
   outline: none;
 }
 
-.grid {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0.6;
-  background: repeating-linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0.2) 0,
-    rgba(255, 255, 255, 0.2) 1px,
-    transparent 1px,
-    transparent 30px
-  );
-  pointer-events: none;
-}
-
-.texture {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-
-  background-size: cover;
-  background-position: center;
-
-  -webkit-mask-image: radial-gradient(
-    circle 50vh at -9999px -9999px,
-    black 0%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    circle 50vh at -9999px -9999px,
-    black 0%,
-    transparent 100%
-  );
-}
-
-.gradient {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 60%;
-  height: 90%;
-  z-index: 999;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at 20% 40%,
-    rgba(180, 250, 255, 0.9) 0%,
-    rgba(60, 210, 230, 0.75) 35%,
-    rgba(20, 90, 100, 0.35) 60%,
-    transparent 85%
-  );
-  mix-blend-mode: color;
-}
-
 @media (max-width: 600px) {
   .contact-page { padding-block: max(96px, 12svh) 40px; }
   .contact-heading { margin-bottom: 32px; }
