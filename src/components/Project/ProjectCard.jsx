@@ -9,7 +9,8 @@ export default function ProjectCard({ project }) {
 
   return (
     <Link to={`/projects/${project.id}`} state={{ fromGrid: true }} className="project-card">
-      {thumb && <img src={thumb} alt="" loading="lazy" />}
+      {thumb && <img key={thumb} src={thumb} alt="" loading="lazy"
+        onError={event => { event.currentTarget.hidden = true; }} />}
       {project.youtubeId && <Play aria-hidden="true" />}
       <span className="project-card__meta">
         <strong>{project.name}</strong>

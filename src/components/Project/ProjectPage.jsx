@@ -60,8 +60,9 @@ export default function ProjectPage({ id, projects }) {
               <iframe className="proj-hero" title={project.name}
                 src={`https://www.youtube.com/embed/${project.youtubeId}`} allowFullScreen />
             ) : images.length ? (
-              <img className="proj-hero" src={images[0]} alt={project.name} />
-            ) : <div className="proj-hero">Preview unavailable</div>}
+              <img key={images[0]} className="proj-hero" src={images[0]} alt={project.name}
+                onError={event => { event.currentTarget.style.visibility = "hidden"; }} />
+            ) : <div className="proj-hero" aria-hidden="true" />}
             <section className="proj-info">
               <h2>{project.name}</h2>
               <div className="proj-columns">

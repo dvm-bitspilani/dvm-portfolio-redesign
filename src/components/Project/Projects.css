@@ -68,7 +68,8 @@
   font: 400 8.9vw/1.16 StretchPro, sans-serif;
 }
 .proj-heading::before {
-  content: "PROJECTS";
+  content: attr(data-title);
+  white-space: nowrap;
   position: absolute;
   top: -1vw;
   left: 50%;
@@ -78,6 +79,8 @@
   -webkit-text-stroke: 1px #ffffff40;
   z-index: -1;
 }
+.proj-heading[data-title="WE ARE DVM"] { font-size: 7.5vw; }
+.proj-heading[data-title="WE ARE DVM"]::before { font-size: 10vw; }
 @media (max-width: 580px) {
   .proj-header a { font-size: 10px; gap: 0; }
   .proj-heading { margin: 7vw 0; font-size: 9vw; }

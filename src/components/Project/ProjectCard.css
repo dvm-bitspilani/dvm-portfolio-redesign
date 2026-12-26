@@ -6,7 +6,7 @@
   overflow: hidden;
   border-radius: clamp(7px, .8vw, 16px);
   border: 1px solid #ffffff24;
-  background: #080b10 url("../../assests/bg_3.png") center / cover;
+  background: #080b10;
   color: white;
   text-decoration: none;
 }
