@@ -143,7 +143,7 @@
 }
 
 /* Shared landing section rhythm. */
-.container { width: 100%; height: auto; min-height: 0; padding: calc(var(--section-pad) / 2) 0; }
+.container { width: 100%; height: auto; min-height: 0; padding: calc(var(--section-pad) / 2) 0; margin-bottom: calc(var(--section-gap) * 2); }
 .head { position: relative; inset: auto; height: var(--title-height); overflow: visible; }
 .titleWrapper { overflow: visible; }
 .image, .image1 { position: absolute; inset-inline: 0; width: 100%; max-width: none; margin: 0; transform: none; font-family: StretchPro, sans-serif; line-height: 1; text-align: center; overflow: visible; }

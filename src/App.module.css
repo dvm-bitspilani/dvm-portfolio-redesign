@@ -3,7 +3,7 @@
   --outline-size: clamp(28px, 9.8vw, 164px);
   --title-offset: clamp(12px, 2.8vw, 46px);
   --title-height: calc(var(--title-size) + var(--title-offset));
-  --section-pad: clamp(72px, 10svh, 120px);
+  --section-pad: clamp(128px, 18svh, 220px);
   --section-gap: clamp(28px, 5svh, 64px);
   width: 100%;
   min-height: 100vh;
