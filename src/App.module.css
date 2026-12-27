@@ -1,4 +1,10 @@
 .pageTransition {
+  --title-size: clamp(24px, 8.4vw, 140px);
+  --outline-size: clamp(28px, 9.8vw, 164px);
+  --title-offset: clamp(12px, 2.8vw, 46px);
+  --title-height: calc(var(--title-size) + var(--title-offset));
+  --section-pad: clamp(72px, 10svh, 120px);
+  --section-gap: clamp(28px, 5svh, 64px);
   width: 100%;
   min-height: 100vh;
 }
@@ -51,7 +57,7 @@ html {
 }
 @font-face {
   font-family: 'StretchPro';
-  src: url('../assets/StretchPro.otf') format('opentype');
+  src: url('./assests/StretchPro.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
 }

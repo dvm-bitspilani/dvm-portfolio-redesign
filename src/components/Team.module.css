@@ -3,20 +3,6 @@
   margin: auto;
 }
 
-.verticalTitle {
-  text-align: center;
-  font: 400 clamp(26px, 4.2vw, 72px)/1.2 StretchPro, sans-serif;
-  text-transform: uppercase;
-}
-
-.verticalTitle img {
-  /* Match the cap height of the other Stretch Pro headings. */
-  width: 6.226em;
-  max-width: 100%;
-  height: auto;
-  vertical-align: baseline;
-}
-
 .batch {
   margin: clamp(24px, 3vw, 52px) 0 clamp(50px, 6vw, 96px);
 }
@@ -124,4 +110,9 @@
 @media (max-width: 580px) {
   .directory { width: 91%; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4vw; }
+  .grid > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 4vw) / 2);
+  }
 }

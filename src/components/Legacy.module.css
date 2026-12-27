@@ -562,3 +562,11 @@
     width: min(94vw, 340px) !important;
   }
 }
+
+/* Shared landing section rhythm. */
+.container { width: 100%; height: auto; min-height: 0; padding: calc(var(--section-pad) / 2) 0; }
+.header { position: relative; height: var(--title-height); min-height: 0; max-height: none; margin: 0; overflow: visible; }
+.headerImage, .headerOuterImage { inset-inline: 0; width: 100%; max-width: none; margin: 0; transform: none; font-family: StretchPro, sans-serif; line-height: 1; text-align: center; overflow: visible; }
+.headerImage { top: var(--title-offset); font-size: var(--title-size); }
+.headerOuterImage { top: 0; font-size: var(--outline-size); }
+.circleWrapper { margin-top: var(--section-gap); height: max(480px, 65svh); }

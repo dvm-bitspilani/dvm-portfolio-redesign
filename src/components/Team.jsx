@@ -2,7 +2,6 @@ import { useState } from "react";
 import FilteredPage from "./FilteredPage";
 import members from "./TeamInfo.json";
 import styles from "./Team.module.css";
-import appDevTitle from "../assests/appdev-title.svg";
 import twitter from "../assests/icons/twitter.png";
 import behance from "../assests/icons/behance.png";
 import github from "../assests/icons/github.png";
@@ -50,15 +49,12 @@ function resolvePhoto(photoLink) {
 export default function TeamPage() {
   const [active, setActive] = useState(departments[0]);
   const team = members.filter(member => member.team === active)
-    .sort((a, b) => a.name.trim().localeCompare(b.name.trim()));
+    .sort((a, b) => a.name.trim().localeCompare(b.name.trim(), "en", { sensitivity: "base" }));
   const batches = [...new Set(team.map(member => member.batch))].sort();
 
   return (
     <FilteredPage title="WE ARE DVM" categories={departments} active={active} onChange={setActive}>
       <div className={styles.directory}>
-        <h2 className={styles.verticalTitle} aria-live="polite">
-          {active === "AppDev" ? <img src={appDevTitle} alt={active} /> : active}
-        </h2>
         {batches.map(year => (
           <section key={year} className={styles.batch}>
             <h3>{year}</h3>

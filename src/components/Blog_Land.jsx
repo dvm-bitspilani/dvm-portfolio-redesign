@@ -87,9 +87,9 @@ const Blog = () => {
 
         scrollTrigger: {
           trigger: blogsRef.current,
-          start: "top 90%",
-          end: "top 20%",
-          scrub: 1,
+          start: "top 105%",
+          end: "top 50%",
+          scrub: 0.75,
         },
       });
     });

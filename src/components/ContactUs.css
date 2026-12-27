@@ -88,7 +88,7 @@
 .contact-form__textarea {
   height: clamp(96px, min(10vw, 16svh), 185px);
   min-height: 6em;
-  resize: vertical;
+  resize: none;
 }
 
 .contact-form-submit {
@@ -138,3 +138,9 @@
   .contact-form__textarea,
   .contact-form-submit { transition: none; }
 }
+
+/* Shared landing section rhythm. */
+.contact-page { min-height: 0; padding: calc(var(--section-pad) / 2) 0; }
+.contact-heading { width: 100%; height: var(--title-height); aspect-ratio: auto; margin: 0 0 var(--section-gap); }
+.contact-heading-fill { top: var(--title-offset); font-size: var(--title-size); }
+.contact-heading-outline { font-size: var(--outline-size); }

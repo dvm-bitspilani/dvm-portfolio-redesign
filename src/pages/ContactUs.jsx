@@ -126,7 +126,7 @@ export default function ContactUs() {
 
   return (
     <div>
-      <div ref={containerRef} data-light-x="12" className="contact-page">
+      <div id="contact" ref={containerRef} data-light-x="12" className="contact-page">
         <div className="contact-heading">
           <h2 ref={headingRef} className="contact-heading-fill">
             CONTACT US

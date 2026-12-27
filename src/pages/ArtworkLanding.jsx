@@ -22,6 +22,8 @@ function netPath(x, y) {
 export default function ArtworkLanding() {
   const net = useRef(null);
   const path = useRef(null);
+  const title = useRef(null);
+  const more = useRef(null);
 
   useLayoutEffect(() => {
     const media = gsap.matchMedia();
@@ -55,12 +57,41 @@ export default function ArtworkLanding() {
         curve.setAttribute("d", netPath(.5, .5));
       };
     });
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      const previews = gsap.utils.toArray(`.${styles.preview}`, net.current);
+      const ctx = gsap.context(() => {
+        gsap.from(title.current, {
+          y: -100,
+          x: 100,
+          opacity: 0,
+          duration: 1,
+          ease: "power3.out",
+          scrollTrigger: { trigger: title.current, start: "top 85%", once: true },
+        });
+        gsap.from(previews, {
+          y: 80,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.16,
+          ease: "power3.out",
+          scrollTrigger: { trigger: net.current, start: "top 82%", once: true },
+        });
+        gsap.from(more.current, {
+          y: 60,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: { trigger: more.current, start: "top 90%", once: true },
+        });
+      });
+      return () => ctx.revert();
+    });
     return () => media.revert();
   }, []);
 
   return (
     <section className={styles.section} data-light-x="50" aria-label="Artwork">
-      <h2 className={styles.title} aria-label="Artwork">ARTWORK</h2>
+      <h2 ref={title} className={styles.title} aria-label="Artwork">ARTWORK</h2>
       <div className={styles.net} ref={net}>
         <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
           <path ref={path} d={netPath(.5, .5)} />
@@ -78,7 +109,7 @@ export default function ArtworkLanding() {
           </article>
         ))}
       </div>
-      <Link to="/artwork" className={`see-all-projects ${styles.more}`}>
+      <Link ref={more} to="/artwork" className={`see-all-projects ${styles.more}`}>
         <span>Show More Artworks</span>
         <img src={arrow} alt="" className="projects-arrow" />
       </Link>

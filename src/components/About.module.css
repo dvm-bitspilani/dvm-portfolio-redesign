@@ -140,4 +140,14 @@
   .image1 {
     transition: none;
   }
-} 
+}
+
+/* Shared landing section rhythm. */
+.container { width: 100%; height: auto; min-height: 0; padding: calc(var(--section-pad) / 2) 0; }
+.head { position: relative; inset: auto; height: var(--title-height); overflow: visible; }
+.titleWrapper { overflow: visible; }
+.image, .image1 { position: absolute; inset-inline: 0; width: 100%; max-width: none; margin: 0; transform: none; font-family: StretchPro, sans-serif; line-height: 1; text-align: center; overflow: visible; }
+.image { top: var(--title-offset); font-size: var(--title-size); }
+.image1 { top: 0; font-size: var(--outline-size); }
+.paraGroup { position: relative; top: auto; right: auto; width: min(45%, 650px); max-height: none; margin: var(--section-gap) 7% 0 auto; }
+@media (max-width: 768px) { .paraGroup { width: 86%; margin-inline: auto; } }

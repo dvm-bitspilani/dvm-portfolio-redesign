@@ -125,3 +125,10 @@
   .section .more span { transform: scaleX(1.15); }
   .more img { margin-left: 20px; }
 }
+
+/* Shared landing section rhythm. */
+.section { justify-content: flex-start; min-height: 0; padding: calc(var(--section-pad) / 2) 0; }
+.title { height: var(--title-height); padding-top: var(--title-offset); font-size: var(--title-size); line-height: 1; }
+.title::before { font-size: var(--outline-size); }
+.net { margin-top: var(--section-gap); padding-top: 0; padding-bottom: 0; }
+.section .more { margin-top: var(--section-gap); }
