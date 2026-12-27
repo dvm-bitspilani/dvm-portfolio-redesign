@@ -8,7 +8,7 @@ import { X } from "lucide-react";
 gsap.registerPlugin(ScrollTrigger);
 
 const Logo = ({ triggerSelector = "#hero-container" }) => {
-  const x_move = window.innerWidth > 768 ? -window.innerWidth * 0.4 :  window.innerWidth * 0.3;
+  const pinRef = useRef(null);
   const logoRef = useRef(null);
   const logoFloatRef = useRef(null);
   const logoSvg1Ref = useRef(null);
@@ -93,8 +93,6 @@ const Logo = ({ triggerSelector = "#hero-container" }) => {
   // Move/rotate/scale as user scrolls Home → all the way through About.
   useEffect(() => {
     const el = logoRef.current;
-    const isMobile = window.innerWidth <= 768;
-
     gsap.set(el, {
       xPercent: 0,
       y: 0,
@@ -108,11 +106,13 @@ const Logo = ({ triggerSelector = "#hero-container" }) => {
       scale: 0.3,
       rotateY: 360,
       rotateZ: 360,
-      x: x_move,
+      // Re-evaluate destinations on refresh when switching responsive sizes.
+      x: () => window.innerWidth * (window.innerWidth > 768 ? -0.4 : 0.3),
+      y: () => window.innerWidth <= 768 ? -window.innerHeight * 0.08 : 0,
       ease: "none",
       scrollTrigger: {
         trigger: triggerSelector,
-        start: "top%",
+        start: "top top",
         endTrigger: "#about-container",
         end: "bottom bottom",
         scrub: 3,
@@ -126,14 +126,6 @@ const Logo = ({ triggerSelector = "#hero-container" }) => {
             }
           }
         },
-      },
-      onComplete: () => {
-        // Lower stacking on mobile so the settled logo doesn't sit
-        // above content it shouldn't (desktop keeps original zIndex 2).
-        gsap.set(el, { zIndex: isMobile ? -10 : 2 });
-      },
-      onReverseComplete: () => {
-        gsap.set(el, { zIndex: 1000 });
       },
     });
 
@@ -158,13 +150,13 @@ const Logo = ({ triggerSelector = "#hero-container" }) => {
   }, [triggerSelector]);
 
   useEffect(() => {
-    const el = logoRef.current;
+    const el = pinRef.current;
 
     const pinTrigger = ScrollTrigger.create({
       trigger: triggerSelector,
       start: "top top",
       endTrigger: "#about-container",
-      end:  window.innerWidth > 768 ? "25% top" :  "35% top",
+      end: () => window.innerWidth > 768 ? "25% top" : "35% top",
       pin: el,
       pinSpacing: false,
       anticipatePin: 1,
@@ -231,7 +223,8 @@ const Logo = ({ triggerSelector = "#hero-container" }) => {
   }, []);
 
   return (
-    <div ref={logoRef} className={styles.image_container}>
+    <div ref={pinRef} className={styles.image_container}>
+      <div ref={logoRef} className={styles.logoMotion}>
       <div ref={logoFloatRef} className={styles.logoFloatWrapper}>
         <svg
           ref={logoSvg1Ref}
@@ -293,6 +286,7 @@ const Logo = ({ triggerSelector = "#hero-container" }) => {
         </svg>
 
         <img ref={logoImgRef} src={logo} className={styles.logo} alt="logo" />
+      </div>
       </div>
     </div>
   );

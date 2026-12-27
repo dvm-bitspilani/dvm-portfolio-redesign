@@ -21,8 +21,14 @@
   width: 100vw;
   min-height: 100vh;
   pointer-events: none;
-  z-index: 1;
+  z-index: 1000;
+  overflow: visible;
   
+}
+.logoMotion {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 .logo {
   position: absolute;
