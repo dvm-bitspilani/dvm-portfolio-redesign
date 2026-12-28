@@ -1,55 +1,43 @@
 import { useEffect, useState } from "react";
 import styles from "./Preloader.module.css";
-import logo from "../assests/Vector.svg";
-import logo1 from "../assests/Vector1.svg";
+import loader from "../assests/img/loader.gif";
 
-export default function Preloader({ onFinish, waitForLoad = false, minDuration = 900 }) {
+export default function Preloader({ onFinish, waitForLoad = false, minDuration = 1000 }) {
   const [exit, setExit] = useState(false);
 
   useEffect(() => {
+    let cancelled = false;
     let settled = false;
+    let finishTimer;
 
     const finishLoading = () => {
-      if (settled) return;
+      if (cancelled || settled) return;
       settled = true;
-      setTimeout(() => {
-        setExit(true);
-      }, waitForLoad ? 2500 : minDuration);
-    };
-
-    if (!waitForLoad) {
-      // Route-change mode: don't wait on document `load` or fonts,
-      // just show briefly for a consistent transition feel.
-      finishLoading();
-      return;
-    }
-
-    const waitForFonts = async () => {
-      try {
-        if ("fonts" in document) {
-          await document.fonts.ready;
-        }
-      } catch (e) {
-        // Fonts API not supported or failed — proceed anyway
-      }
+      finishTimer = setTimeout(() => setExit(true), minDuration);
     };
 
     const start = async () => {
-      await waitForFonts();
-
-      if (document.readyState === "complete") {
-        finishLoading();
-      } else {
-        window.addEventListener("load", finishLoading, { once: true });
+      if (waitForLoad) {
+        try {
+          await document.fonts?.ready;
+        } catch {
+          // A failed font must not prevent the page from opening.
+        }
+        if (cancelled) return;
+        if (document.readyState !== "complete") {
+          window.addEventListener("load", finishLoading, { once: true });
+          return;
+        }
       }
+      finishLoading();
     };
 
     start();
-
-    // Safety net: never block longer than 4s, even if fonts/load hang
     const safetyTimer = setTimeout(finishLoading, 4000);
 
     return () => {
+      cancelled = true;
+      clearTimeout(finishTimer);
       clearTimeout(safetyTimer);
       window.removeEventListener("load", finishLoading);
     };
@@ -57,18 +45,17 @@ export default function Preloader({ onFinish, waitForLoad = false, minDuration =
 
   useEffect(() => {
     if (!exit) return;
-    const timer = setTimeout(() => {
-      onFinish();
-    }, 1000);
+    const timer = setTimeout(onFinish, 500);
     return () => clearTimeout(timer);
   }, [exit, onFinish]);
 
   return (
-    <div className={`${styles.loader} ${exit ? styles.exit : ""}`}>
-      <div className={styles.logo}>
-        <img src={logo} alt="logo" className={styles.vector} />
-        <img src={logo1} alt="logo1" className={styles.vector1} />
-      </div>
+    <div
+      className={`${styles.loader} ${exit ? styles.exit : ""}`}
+      role="status"
+      aria-label="Loading DVM Portfolio"
+    >
+      <img src={loader} alt="" className={styles.animation} />
     </div>
   );
 }
